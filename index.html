@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAPAAA 💛 Happy Father's Day</title>
+<style>
+  :root{
+    --cream:#FFF6E9;
+    --peach:#FFD9B3;
+    --coral:#FF8C69;
+    --brown:#6B4226;
+    --teal:#2E8B8B;
+    --pink:#FF9FB2;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family:'Comic Sans MS', 'Segoe UI', cursive, sans-serif;
+    background:linear-gradient(180deg, var(--cream), #FFE9D6 40%, var(--cream));
+    color:var(--brown);
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+
+  /* ---------- PAGE SYSTEM ---------- */
+  .page{
+    display:none;
+    min-height:100vh;
+    position:relative;
+    z-index:1;
+    animation:pageIn 0.5s ease;
+  }
+  .page.active{display:block;}
+  @keyframes pageIn{
+    from{opacity:0; transform:translateY(18px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .back-btn{
+    position:fixed;
+    top:18px;
+    left:18px;
+    z-index:10;
+    background:white;
+    border:2px solid var(--coral);
+    color:var(--coral);
+    padding:8px 18px;
+    border-radius:30px;
+    font-family:'Segoe UI', sans-serif;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 4px 0 rgba(107,66,38,0.15);
+  }
+  .back-btn:active{transform:translateY(2px); box-shadow:0 2px 0 rgba(107,66,38,0.15);}
+
+  /* ---------- HOME / BALLOON LAUNCH PAGE ---------- */
+  .balloons{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;overflow:hidden; pointer-events:none;}
+  .balloon-nav-wrap{
+    position:relative;
+    height:100vh;
+    overflow:hidden;
+  }
+  header{
+    text-align:center;
+    padding:60px 20px 10px;
+    position:relative;
+    z-index:2;
+  }
+  .eyebrow{
+    letter-spacing:3px;
+    text-transform:uppercase;
+    font-size:0.85rem;
+    color:var(--teal);
+    font-weight:bold;
+    font-family:'Segoe UI', sans-serif;
+  }
+  h1.papaaa{
+    font-size:clamp(3rem, 13vw, 7rem);
+    margin:10px 0 0;
+    color:var(--coral);
+    text-shadow:4px 4px 0px var(--peach), 8px 8px 0px rgba(107,66,38,0.15);
+    letter-spacing:4px;
+    animation:wiggle 3s ease-in-out infinite;
+  }
+  @keyframes wiggle{
+    0%,100%{transform:rotate(-2deg);}
+    50%{transform:rotate(2deg);}
+  }
+  .subtitle{
+    font-size:1.15rem;
+    margin-top:10px;
+    color:var(--brown);
+    font-family:'Segoe UI', sans-serif;
+  }
+  .heart{display:inline-block; animation:pulse 1.2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{transform:scale(1);} 50%{transform:scale(1.3);}}
+
+  .hint{
+    text-align:center;
+    font-family:'Segoe UI', sans-serif;
+    color:var(--teal);
+    font-weight:bold;
+    margin-top:6px;
+    position:relative;
+    z-index:2;
+  }
+
+  .nav-balloon{
+    position:absolute;
+    bottom:-180px;
+    width:90px;height:115px;
+    border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    font-family:'Segoe UI', sans-serif;
+    font-weight:bold;
+    font-size:0.85rem;
+    padding:10px;
+    cursor:pointer;
+    box-shadow:inset -8px -8px 18px rgba(0,0,0,0.12);
+    animation:floatUp linear infinite;
+    pointer-events:all;
+    user-select:none;
+  }
+  .nav-balloon::after{
+    content:'';
+    position:absolute;
+    bottom:-26px;left:50%;
+    width:2px;height:26px;
+    background:rgba(107,66,38,0.45);
+  }
+  .nav-balloon:hover{filter:brightness(1.08);}
+  @keyframes floatUp{
+    0%{transform:translateY(0) translateX(0) rotate(0deg);}
+    50%{transform:translateY(-55vh) translateX(25px) rotate(6deg);}
+    100%{transform:translateY(-115vh) translateX(-15px) rotate(-6deg);}
+  }
+  .nav-balloon.popped{
+    animation:none !important;
+    transform:scale(1.6);
+    opacity:0;
+    transition:all 0.35s ease;
+  }
+
+  .pop-particle{
+    position:absolute;
+    font-size:1.4rem;
+    pointer-events:none;
+    animation:popOut 0.6s ease forwards;
+  }
+  @keyframes popOut{
+    to{transform:translate(var(--dx), var(--dy)) scale(0.3); opacity:0;}
+  }
+
+  /* ---------- CONTENT PAGES ---------- */
+  .content{
+    max-width:900px;
+    margin:0 auto;
+    padding:90px 24px 60px;
+    position:relative;
+    z-index:1;
+  }
+  h2.section-title{
+    text-align:center;
+    color:var(--teal);
+    font-size:2.1rem;
+    margin-bottom:30px;
+  }
+  .gallery{
+    display:flex;
+    gap:24px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .polaroid{
+    background:white;
+    padding:14px 14px 50px;
+    box-shadow:0 8px 20px rgba(107,66,38,0.25);
+    transform:rotate(-4deg);
+    transition:transform 0.3s ease;
+    width:280px;
+    text-align:center;
+    border-radius:4px;
+  }
+  .polaroid:nth-child(2){transform:rotate(3deg);}
+  .polaroid:hover{transform:rotate(0deg) scale(1.05);}
+  .polaroid img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:2px;
+  }
+  .polaroid .caption{
+    font-family:'Segoe UI', sans-serif;
+    margin-top:10px;
+    color:var(--brown);
+    font-size:0.95rem;
+  }
+
+  /* timeline */
+  .timeline{
+    position:relative;
+    margin:0 auto;
+    max-width:600px;
+    padding-left:30px;
+    border-left:3px dashed var(--coral);
+  }
+  .timeline-item{
+    position:relative;
+    margin-bottom:34px;
+    font-family:'Segoe UI', sans-serif;
+  }
+  .timeline-item::before{
+    content:attr(data-emoji);
+    position:absolute;
+    left:-46px;
+    top:-2px;
+    font-size:1.4rem;
+    background:var(--cream);
+  }
+  .timeline-year{
+    color:var(--coral);
+    font-weight:bold;
+    font-size:1rem;
+    letter-spacing:1px;
+  }
+  .timeline-item p{
+    margin:4px 0 0;
+    color:var(--brown);
+    line-height:1.5;
+  }
+
+  .note-box{
+    background:var(--peach);
+    border-radius:24px;
+    padding:36px;
+    box-shadow:0 10px 0 rgba(107,66,38,0.1);
+    text-align:center;
+    position:relative;
+  }
+  .note-box::before{
+    content:'💌';
+    font-size:2.5rem;
+    position:absolute;
+    top:-30px;
+    left:50%;
+    transform:translateX(-50%);
+  }
+  .note-box h2{color:var(--coral); margin-top:10px;}
+  .note-box p{
+    font-family:'Segoe UI', sans-serif;
+    line-height:1.7;
+    font-size:1.05rem;
+    color:var(--brown);
+  }
+
+  .reasons{list-style:none; padding:0; font-family:'Segoe UI', sans-serif;}
+  .reasons li{
+    background:white;
+    margin:10px 0;
+    padding:16px 20px;
+    border-radius:14px;
+    box-shadow:0 4px 10px rgba(107,66,38,0.1);
+    display:flex;
+    align-items:center;
+    gap:14px;
+    font-size:1.05rem;
+  }
+  .reasons li .num{
+    background:var(--teal);
+    color:white;
+    border-radius:50%;
+    width:32px;height:32px;
+    min-width:32px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:sans-serif;
+    font-weight:bold;
+  }
+
+  .surprise-btn{
+    display:block;
+    margin:40px auto 10px;
+    padding:16px 36px;
+    font-size:1.1rem;
+    background:var(--coral);
+    color:white;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-family:'Segoe UI', sans-serif;
+    font-weight:bold;
+    box-shadow:0 6px 0 var(--brown);
+    transition:transform 0.1s ease;
+  }
+  .surprise-btn:active{transform:translateY(4px); box-shadow:0 2px 0 var(--brown);}
+  #surpriseMsg{
+    text-align:center;
+    font-family:'Segoe UI', sans-serif;
+    font-size:1.3rem;
+    color:var(--coral);
+    font-weight:bold;
+    min-height:40px;
+    margin-top:10px;
+  }
+
+  footer{
+    text-align:center;
+    padding:30px 20px 60px;
+    font-family:'Segoe UI', sans-serif;
+    color:var(--brown);
+    opacity:0.8;
+  }
+
+  .confetti{
+    position:fixed;
+    top:-20px;
+    z-index:50;
+    pointer-events:none;
+    font-size:1.5rem;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg); opacity:0.2;}}
+</style>
+</head>
+<body>
+
+<!-- ============ HOME PAGE ============ -->
+<div class="page active" id="page-home">
+  <div class="balloon-nav-wrap">
+    <div class="balloons" id="balloons"></div>
+    <header>
+      <div class="eyebrow">A little corner of the internet, just for you</div>
+      <h1 class="papaaa">PAPAAA</h1>
+      <p class="subtitle">Happy Father's Day <span class="heart">💛</span> the best papa, hands down, no contest, case closed.</p>
+      <p class="hint">🎈 pop a balloon to explore 🎈</p>
+    </header>
+  </div>
+</div>
+
+<!-- ============ PHOTOS PAGE ============ -->
+<div class="page" id="page-photos">
+  <button class="back-btn" onclick="goHome()">← back</button>
+  <div class="content">
+    <h2 class="section-title">Us, through the years 📸</h2>
+    <div class="gallery">
+      <div class="polaroid">
+        <img src="p1.jpeg" alt="Papa and me as a little kid">
+        <div class="caption">When I was tiny and you were my favourite tree to climb 🌳</div>
+      </div>
+      <div class="polaroid">
+        <img src="p2.jpeg" alt="Papa and me now">
+        <div class="caption">Still your favourite human, still your biggest fan ✨</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ YEARS TOGETHER PAGE ============ -->
+<div class="page" id="page-years">
+  <button class="back-btn" onclick="goHome()">← back</button>
+  <div class="content">
+    <h2 class="section-title">Years together 🌱</h2>
+    <div class="timeline">
+      <div class="timeline-item" data-emoji="👶">
+        <div class="timeline-year">The beginning</div>
+        <p>You held me before I could hold anything myself, and somehow you've never really let go since.</p>
+      </div>
+      <div class="timeline-item" data-emoji="🧒">
+        <div class="timeline-year">The little years</div>
+        <p>Piggyback rides, bedtime stories, and you pretending to lose at every single board game.</p>
+      </div>
+      <div class="timeline-item" data-emoji="🎒">
+        <div class="timeline-year">The school years</div>
+        <p>Dropping me off, picking me up, and asking "how was school" like the answer might finally be interesting.</p>
+      </div>
+      <div class="timeline-item" data-emoji="📚">
+        <div class="timeline-year">The growing-up years</div>
+        <p>You let me figure things out, but you were always one phone call away when I couldn't.</p>
+      </div>
+      <div class="timeline-item" data-emoji="💛">
+        <div class="timeline-year">Right now</div>
+        <p>Still your kid, just taller, and still trying to make you proud every single day.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LOVE NOTE PAGE ============ -->
+<div class="page" id="page-note">
+  <button class="back-btn" onclick="goHome()">← back</button>
+  <div class="content">
+    <div class="note-box">
+      <h2>Dear Papa,</h2>
+      <p>
+        Thank you for being the calm in my chaos, the loudest cheerleader in every room, and the one person whose opinion I secretly always want before anyone else's. From piggyback rides to pep talks before exams, you've been the steady hand the whole way through. I love you more than words (and this entire website) can say.
+      </p>
+      <p style="margin-top:10px; font-weight:bold;">— Your favourite child (yes, I said it) 😜</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WHY YOU'RE THE GOAT PAGE ============ -->
+<div class="page" id="page-goat">
+  <button class="back-btn" onclick="goHome()">← back</button>
+  <div class="content">
+    <h2 class="section-title">Why you're the GOAT 🐐</h2>
+    <ul class="reasons">
+      <li><span class="num">1</span> You make every problem feel 80% smaller just by listening.</li>
+      <li><span class="num">2</span> Your dad jokes are objectively terrible and I objectively laugh every time.</li>
+      <li><span class="num">3</span> You still worry about me crossing the road, and somehow it never gets old.</li>
+      <li><span class="num">4</span> You taught me that hard work and a good sense of humour aren't mutually exclusive.</li>
+      <li><span class="num">5</span> You're my proof that "I'm proud of you" can be said in a hundred different ways without ever using those exact words.</li>
+    </ul>
+    <button class="surprise-btn" onclick="surprise()">Tap for a surprise 🎁</button>
+    <div id="surpriseMsg"></div>
+  </div>
+</div>
+
+<footer>
+  Made with 💛, way too many emojis, and zero coding skills you didn't somehow inspire.<br>
+  Happy Father's Day, Papa. Forever your kid.
+</footer>
+
+<script>
+  /* ---------- floating balloon decoration on home page ---------- */
+  const bgColors = ['#FFD9B3','#FF9FB2'];
+  const balloonsContainer = document.getElementById('balloons');
+  for(let i=0;i<8;i++){
+    const b = document.createElement('div');
+    b.style.position='absolute';
+    b.style.bottom='-150px';
+    b.style.left = Math.random()*100+'%';
+    b.style.width='40px';
+    b.style.height='52px';
+    b.style.borderRadius='50% 50% 50% 50%/60% 60% 40% 40%';
+    b.style.background = bgColors[i % bgColors.length];
+    b.style.opacity='0.5';
+    b.style.animation = `floatUp ${10+Math.random()*8}s linear infinite`;
+    b.style.animationDelay = (Math.random()*14)+'s';
+    balloonsContainer.appendChild(b);
+  }
+
+  /* ---------- nav balloons (clickable, pop to navigate) ---------- */
+  const navBalloons = [
+    {label:'Our Photos 📸', color:'#FF8C69', page:'page-photos', left:'12%', duration:13},
+    {label:'Years Together 🌱', color:'#2E8B8B', page:'page-years', left:'32%', duration:11},
+    {label:'A Note for You 💌', color:'#FF9FB2', page:'page-note', left:'54%', duration:15},
+    {label:"Why You're the GOAT 🐐", color:'#FFB84C', page:'page-goat', left:'76%', duration:12}
+  ];
+
+  navBalloons.forEach((cfg, i)=>{
+    const nb = document.createElement('div');
+    nb.className='nav-balloon';
+    nb.textContent = cfg.label;
+    nb.style.left = cfg.left;
+    nb.style.background = cfg.color;
+    nb.style.animationDuration = cfg.duration+'s';
+    nb.style.animationDelay = (i*1.2)+'s';
+    nb.dataset.page = cfg.page;
+    nb.addEventListener('click', onBalloonPop);
+    balloonsContainer.appendChild(nb);
+  });
+
+  function onBalloonPop(e){
+    const balloon = e.currentTarget;
+    if(balloon.classList.contains('popped')) return;
+    const rect = balloon.getBoundingClientRect();
+    spawnPopParticles(rect.left + rect.width/2, rect.top + rect.height/2);
+    balloon.classList.add('popped');
+    balloon.style.pointerEvents='none';
+    setTimeout(()=>{
+      showPage(balloon.dataset.page);
+    }, 380);
+  }
+
+  function spawnPopParticles(x,y){
+    const bits = ['✨','💥','🎈'];
+    for(let i=0;i<8;i++){
+      const p = document.createElement('div');
+      p.className='pop-particle';
+      p.textContent = bits[Math.floor(Math.random()*bits.length)];
+      p.style.left = x+'px';
+      p.style.top = y+'px';
+      const angle = Math.random()*Math.PI*2;
+      const dist = 40+Math.random()*40;
+      p.style.setProperty('--dx', Math.cos(angle)*dist+'px');
+      p.style.setProperty('--dy', Math.sin(angle)*dist+'px');
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(), 650);
+    }
+  }
+
+  function showPage(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+
+  function goHome(){
+    showPage('page-home');
+    // reset popped balloons so they can be popped again
+    document.querySelectorAll('.nav-balloon.popped').forEach(b=>{
+      b.classList.remove('popped');
+      b.style.pointerEvents='all';
+      b.style.opacity='0.85';
+    });
+  }
+
+  /* ---------- surprise button ---------- */
+  const surpriseMessages = [
+    "You are, scientifically speaking, the coolest dad on the planet. 🌍",
+    "Somewhere out there, a hug is waiting just for you. Go claim it. 🤗",
+    "Reminder: you are loved more than you let yourself believe. 💛",
+    "Achievement unlocked: Best Papa, 20+ years running. 🏆",
+    "Plot twist — this whole website was an excuse to say I love you. ❤️"
+  ];
+
+  function surprise(){
+    const msg = surpriseMessages[Math.floor(Math.random()*surpriseMessages.length)];
+    document.getElementById('surpriseMsg').textContent = msg;
+    launchConfetti();
+  }
+
+  function launchConfetti(){
+    const emojis = ['🎉','💛','✨','🎈','😂','🌟'];
+    for(let i=0;i<30;i++){
+      const c = document.createElement('div');
+      c.className='confetti';
+      c.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      c.style.left = Math.random()*100+'vw';
+      c.style.animationDuration = (2+Math.random()*2)+'s';
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(), 4500);
+    }
+  }
+</script>
+
+</body>
+</html>
